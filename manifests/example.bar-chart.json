@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Distral-Docs/distral-app/main/docs/extensions/distral-extension.schema.json",
+  "api_version": "distral.extension/v1",
+  "id": "example.bar-chart",
+  "name": "Bar chart",
+  "version": "0.1.0",
+  "description": "Bar charts from a few lines of text, drawn in the page.",
+  "publisher": {
+    "name": "Example"
+  },
+  "engines": {
+    "distral": ">=0.17.0"
+  },
+  "permissions": [],
+  "runtime": {
+    "type": "http",
+    "base_url": "http://localhost:4002"
+  },
+  "contributes": {
+    "blocks": [
+      {
+        "name": "bar",
+        "title": "Bar chart",
+        "description": "A bar chart from \"label: value\" lines",
+        "render_path": "/blocks/bar",
+        "default_height": 180,
+        "initial_source": "Q1: 120\nQ2: 190\nQ3: 240",
+        "editable": true
+      }
+    ]
+  }
+}

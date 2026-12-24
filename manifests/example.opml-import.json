@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Distral-Docs/distral-app/main/docs/extensions/distral-extension.schema.json",
+  "api_version": "distral.extension/v1",
+  "id": "example.opml-import",
+  "name": "OPML import",
+  "version": "0.1.0",
+  "description": "Imports outlines exported as OPML from OmniOutliner, Workflowy, Dynalist or Logseq.",
+  "publisher": {
+    "name": "Example"
+  },
+  "engines": {
+    "distral": ">=0.17.0"
+  },
+  "permissions": [
+    "import:files"
+  ],
+  "runtime": {
+    "type": "http",
+    "base_url": "http://localhost:4001"
+  },
+  "contributes": {
+    "importers": [
+      {
+        "name": "opml",
+        "title": "OPML outlines",
+        "description": "Outlines exported as .opml from OmniOutliner, Workflowy, Dynalist or Logseq.",
+        "file_extensions": [
+          ".opml"
+        ],
+        "max_bytes": 5242880,
+        "endpoint": "/import/opml"
+      }
+    ]
+  }
+}

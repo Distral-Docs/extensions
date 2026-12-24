@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Distral-Docs/extensions/main/schema/directory.schema.json",
+  "api_version": "distral.extension-directory/v1",
+  "name": "Distral extensions",
+  "extensions": [
+    {
+      "id": "example.starter",
+      "name": "Starter (example)",
+      "description": "Example to run yourself: counts the words in a page and logs new pages. The template to copy for your own extension.",
+      "publisher": { "name": "Distral", "url": "https://distral.app" },
+      "version": "0.1.0",
+      "manifest_url": "https://raw.githubusercontent.com/Distral-Docs/extensions/main/manifests/example.starter.json",
+      "homepage": "https://github.com/Distral-Docs/distral-app/tree/main/sdk/extension-sdk/examples/starter",
+      "permissions": ["pages:read", "events:metadata"],
+      "kinds": ["mcp_tools", "event_handlers"]
+    },
+    {
+      "id": "example.opml-import",
+      "name": "OPML import (example)",
+      "description": "Example to run yourself: imports outlines exported as OPML from OmniOutliner, Workflowy, Dynalist or Logseq.",
+      "publisher": { "name": "Distral", "url": "https://distral.app" },
+      "version": "0.1.0",
+      "manifest_url": "https://raw.githubusercontent.com/Distral-Docs/extensions/main/manifests/example.opml-import.json",
+      "homepage": "https://github.com/Distral-Docs/distral-app/tree/main/sdk/extension-sdk/examples/opml-import",
+      "permissions": ["import:files"],
+      "kinds": ["importers"]
+    },
+    {
+      "id": "example.bar-chart",
+      "name": "Bar chart (example)",
+      "description": "Example to run yourself: bar charts from a few lines of text, drawn in the page and editable in place.",
+      "publisher": { "name": "Distral", "url": "https://distral.app" },
+      "version": "0.1.0",
+      "manifest_url": "https://raw.githubusercontent.com/Distral-Docs/extensions/main/manifests/example.bar-chart.json",
+      "homepage": "https://github.com/Distral-Docs/distral-app/tree/main/sdk/extension-sdk/examples/bar-chart",
+      "permissions": [],
+      "kinds": ["blocks"]
+    }
+  ]
+}
