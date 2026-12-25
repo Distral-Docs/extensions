@@ -1,0 +1,52 @@
+name: Sync SDK Example Manifests
+
+# Exports the 3 example manifests from Distral-Docs/distral-app SDK examples
+# so manifests/example.*.json never drift from TypeScript source definitions.
+on:
+  repository_dispatch:
+    types: [distral-release]
+  schedule:
+    - cron: '37 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Distral-Docs/distral-app
+          ref: main
+          path: .distral-app
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Export and validate SDK example manifests
+        run: |
+          set -euo pipefail
+          (cd .distral-app && npm ci --ignore-scripts && npx tsx --tsconfig sdk/extension-sdk/tsconfig.examples.json scripts/export-example-manifests.mjs ../manifests)
+          node scripts/validate.mjs
+
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet manifests/; then
+            echo "SDK example manifests are already in sync."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifests/
+          git commit -m "chore: sync SDK example manifests from distral-app"
+          git push origin main
