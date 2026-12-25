@@ -17,10 +17,12 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          token: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,15 +40,38 @@ jobs:
           (cd .distral-app && npm ci --ignore-scripts && npx tsx --tsconfig sdk/extension-sdk/tsconfig.examples.json scripts/export-example-manifests.mjs ../manifests)
           node scripts/validate.mjs
 
-      - name: Commit and push if changed
+      - name: Open PR (and merge if allowed)
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+          HAS_SYNC_TOKEN: ${{ secrets.SYNC_TOKEN != '' }}
         run: |
           set -euo pipefail
           if git diff --quiet manifests/; then
             echo "SDK example manifests are already in sync."
             exit 0
           fi
+          branch="chore/sync-sdk-examples"
+          title="chore: sync SDK example manifests from distral-app"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
           git add manifests/
-          git commit -m "chore: sync SDK example manifests from distral-app"
-          git push origin main
+          git commit -m "$title"
+          git push --force origin "$branch"
+          pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$pr" ]; then
+            pr="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+              --title "$title" \
+              --body "Syncs the 3 SDK example manifests from \`Distral-Docs/distral-app\`. \`node scripts/validate.mjs\` already passed in the sync workflow." \
+              | grep -oE '[0-9]+$')"
+          fi
+          if gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --auto --squash --delete-branch 2>/dev/null; then
+            state="$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json state --jq .state)"
+            if [ "$state" != "MERGED" ] && [ "$HAS_SYNC_TOKEN" != "true" ]; then
+              echo "::notice::PR #${pr} is ready for 1-click admin merge (GITHUB_TOKEN PRs do not trigger Validate; configure SYNC_TOKEN secret for zero-click auto-merge)."
+            fi
+          elif gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --squash --delete-branch 2>/dev/null; then
+            echo "Merged PR #${pr}."
+          else
+            echo "::notice::PR #${pr} passed local validation and is ready for 1-click admin merge (configure SYNC_TOKEN secret for zero-click auto-merge)."
+          fi
