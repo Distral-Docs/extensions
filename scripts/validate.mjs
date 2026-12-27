@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const RAW_PREFIX = 'https://raw.githubusercontent.com/Distral-Docs/extensions/main/';
 const PERMISSIONS = new Set(['pages:read', 'pages:propose', 'pages:write', 'events:metadata', 'events:content', 'import:files']);
 const KINDS = new Set(['templates', 'ontology', 'prompts', 'mcp_tools', 'importers', 'event_handlers', 'blocks']);
-const ID = /^[a-z0-9][a-z0-9-]{0,38}\.[a-z0-9][a-z0-9-]{0,38}$/;
+const ID = /^[a-z][a-z0-9-]{0,39}(\.[a-z][a-z0-9-]{0,39}){1,3}$/;
 const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 
 const problems = [];
@@ -36,7 +36,7 @@ for (const [i, e] of (directory.extensions ?? []).entries()) {
     problem(where, 'not an object');
     continue;
   }
-  if (!ID.test(e.id ?? '')) problem(where, 'id must look like publisher.name, in lower case');
+  if (!ID.test(e.id ?? '')) problem(where, 'id must have 2 to 4 lowercase dot-separated segments (such as publisher.name)');
   if (seen.has(e.id)) problem(where, 'this id is listed twice');
   seen.add(e.id);
   for (const field of ['name', 'description', 'version', 'manifest_url']) {
