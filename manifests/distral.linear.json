@@ -1,0 +1,70 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Distral-Docs/distral-app/main/docs/extensions/distral-extension.schema.json",
+  "api_version": "distral.extension/v1",
+  "id": "distral.linear",
+  "name": "Linear",
+  "version": "0.1.0",
+  "description": "Embed Linear issue cards, create issues from page action items, and keep Linear attachments synced with canonical pages.",
+  "publisher": { "name": "Distral", "url": "https://distral.app" },
+  "engines": { "distral": ">=0.31.0" },
+  "permissions": ["pages:read", "pages:propose", "events:metadata", "events:content"],
+  "runtime": { "type": "http", "base_url": "http://localhost:4010" },
+  "contributes": {
+    "blocks": [
+      {
+        "name": "issue",
+        "title": "Linear Issue",
+        "description": "Renders a Linear issue reference card from JSON or key: value lines.",
+        "render_path": "/blocks/issue",
+        "default_height": 110,
+        "initial_source": "{\n  \"key\": \"ENG-42\",\n  \"title\": \"Sync architecture doc\",\n  \"status\": \"In Progress\"\n}",
+        "editable": false
+      }
+    ],
+    "mcp_tools": [
+      {
+        "name": "create_issues_from_page",
+        "title": "Create Linear Issues from Page",
+        "description": "Reads a canonical Distral page, extracts unchecked Markdown action items, and creates Linear issues via GraphQL.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "page_path": { "type": "string", "description": "Canonical page path (e.g. wiki/eng/runbook.md)" },
+            "team_id": { "type": "string", "description": "Linear team UUID" }
+          },
+          "required": ["page_path", "team_id"],
+          "additionalProperties": false
+        },
+        "annotations": { "read_only": false, "open_world": true },
+        "endpoint": "/tools/create_issues_from_page"
+      },
+      {
+        "name": "link_page_to_issue",
+        "title": "Link Page to Linear Issue",
+        "description": "Attaches a Distral page URL to a Linear issue and stages a proposal adding the linear_issue source reference.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "page_path": { "type": "string" },
+            "issue_id": { "type": "string" },
+            "issue_key": { "type": "string" },
+            "issue_url": { "type": "string" }
+          },
+          "required": ["page_path", "issue_id", "issue_key"],
+          "additionalProperties": false
+        },
+        "annotations": { "read_only": false, "open_world": true },
+        "endpoint": "/tools/link_page_to_issue"
+      }
+    ],
+    "event_handlers": [
+      {
+        "name": "sync_linear_links",
+        "title": "Sync Linear Links",
+        "purpose": "notify",
+        "events": ["page.created", "page.updated", "page.verified"],
+        "endpoint": "/events/linear"
+      }
+    ]
+  }
+}
