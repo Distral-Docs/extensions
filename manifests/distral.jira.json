@@ -1,0 +1,69 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Distral-Docs/distral-app/main/docs/extensions/distral-extension.schema.json",
+  "api_version": "distral.extension/v1",
+  "id": "distral.jira",
+  "name": "Jira",
+  "version": "0.1.0",
+  "description": "Embed Jira issue cards (including Confluence XML imported Jira macros), create Jira issues from page action items, and sync Remote Issue Links.",
+  "publisher": { "name": "Distral", "url": "https://distral.app" },
+  "engines": { "distral": ">=0.31.0" },
+  "permissions": ["pages:read", "pages:propose", "events:metadata", "events:content"],
+  "runtime": { "type": "http", "base_url": "http://localhost:4011" },
+  "contributes": {
+    "blocks": [
+      {
+        "name": "issue",
+        "title": "Jira Issue",
+        "description": "Renders a Jira issue or JQL reference card from JSON or key: value lines.",
+        "render_path": "/blocks/issue",
+        "default_height": 110,
+        "initial_source": "{\n  \"key\": \"PROJ-101\",\n  \"summary\": \"Review runbook updates\",\n  \"status\": \"Open\"\n}",
+        "editable": false
+      }
+    ],
+    "mcp_tools": [
+      {
+        "name": "create_issues_from_page",
+        "title": "Create Jira Issues from Page",
+        "description": "Reads a canonical Distral page, extracts unchecked Markdown action items, and creates Jira issues via REST v3.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "page_path": { "type": "string" },
+            "project_key": { "type": "string" }
+          },
+          "required": ["page_path", "project_key"],
+          "additionalProperties": false
+        },
+        "annotations": { "read_only": false, "open_world": true },
+        "endpoint": "/tools/create_issues_from_page"
+      },
+      {
+        "name": "link_page_to_issue",
+        "title": "Link Page to Jira Issue",
+        "description": "Creates an idempotent Jira Remote Issue Link (globalId: distral:<page_id>) and stages a proposal updating sources.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "page_path": { "type": "string" },
+            "issue_key": { "type": "string" },
+            "issue_url": { "type": "string" }
+          },
+          "required": ["page_path", "issue_key"],
+          "additionalProperties": false
+        },
+        "annotations": { "read_only": false, "open_world": true },
+        "endpoint": "/tools/link_page_to_issue"
+      }
+    ],
+    "event_handlers": [
+      {
+        "name": "sync_jira_remote_links",
+        "title": "Sync Jira Remote Issue Links",
+        "purpose": "notify",
+        "events": ["page.created", "page.updated", "page.verified"],
+        "endpoint": "/events/jira"
+      }
+    ]
+  }
+}

@@ -35,6 +35,61 @@
       "homepage": "https://github.com/Distral-Docs/distral-app/tree/main/sdk/extension-sdk/examples/bar-chart",
       "permissions": [],
       "kinds": ["blocks"]
+    },
+    {
+      "id": "distral.adr-pack",
+      "name": "ADR & Architecture Pack",
+      "description": "Declarative MADR decision, RFC spec, and system architecture templates plus additive ADR properties and relations.",
+      "publisher": { "name": "Distral Docs", "url": "https://distral.app" },
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Distral-Docs/extensions/main/manifests/distral.adr-pack.json",
+      "homepage": "https://github.com/Distral-Docs/distral-app/blob/main/docs/extensions/README.md",
+      "permissions": [],
+      "kinds": ["templates", "ontology"]
+    },
+    {
+      "id": "distral.sre-pack",
+      "name": "SRE Incident & Runbook Pack",
+      "description": "Declarative incident postmortem, runbook, and SLO templates plus additive SRE reliability properties and relations.",
+      "publisher": { "name": "Distral Docs", "url": "https://distral.app" },
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Distral-Docs/extensions/main/manifests/distral.sre-pack.json",
+      "homepage": "https://github.com/Distral-Docs/distral-app/blob/main/docs/extensions/README.md",
+      "permissions": [],
+      "kinds": ["templates", "ontology"]
+    },
+    {
+      "id": "distral.api-docs-pack",
+      "name": "API & Developer Docs Pack",
+      "description": "Declarative endpoint reference, SDK quickstart, and webhook guide templates plus additive API docs ontology fields.",
+      "publisher": { "name": "Distral Docs", "url": "https://distral.app" },
+      "version": "1.0.0",
+      "manifest_url": "https://raw.githubusercontent.com/Distral-Docs/extensions/main/manifests/distral.api-docs-pack.json",
+      "homepage": "https://github.com/Distral-Docs/distral-app/blob/main/docs/extensions/README.md",
+      "permissions": [],
+      "kinds": ["templates", "ontology"]
+    },
+    {
+      "id": "distral.linear",
+      "name": "Linear",
+      "description": "Embed Linear issue cards, create issues from page action items, and keep Linear attachments synced with canonical pages.",
+      "publisher": { "name": "Distral", "url": "https://distral.app" },
+      "version": "0.1.0",
+      "manifest_url": "https://raw.githubusercontent.com/Distral-Docs/extensions/main/manifests/distral.linear.json",
+      "homepage": "https://github.com/Distral-Docs/distral-app/tree/main/sdk/extension-sdk/examples/linear-sync",
+      "permissions": ["pages:read", "pages:propose", "events:metadata", "events:content"],
+      "kinds": ["blocks", "mcp_tools", "event_handlers"]
+    },
+    {
+      "id": "distral.jira",
+      "name": "Jira",
+      "description": "Embed Jira issue cards (including Confluence XML imported Jira macros), create Jira issues from page action items, and sync Remote Issue Links.",
+      "publisher": { "name": "Distral", "url": "https://distral.app" },
+      "version": "0.1.0",
+      "manifest_url": "https://raw.githubusercontent.com/Distral-Docs/extensions/main/manifests/distral.jira.json",
+      "homepage": "https://github.com/Distral-Docs/distral-app/tree/main/sdk/extension-sdk/examples/jira-sync",
+      "permissions": ["pages:read", "pages:propose", "events:metadata", "events:content"],
+      "kinds": ["blocks", "mcp_tools", "event_handlers"]
     }
   ]
 }
